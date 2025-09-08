@@ -1,17 +1,5 @@
 # DEPURANDO
-# Exercicio 1 - Identificando um Erro de Sintaxe
-"""
-                            print("Olá, mundo!"
-Correção:
-"""
-print("Olá, mundo!")
-
-"""
-Explicação do que aconteceu e por que o erro ocorreu: 
-Erro cometido pela causa de não existir o fechamento de parenteses
-"""
-
-# Exercicio 2 - Lidando com um NameError 
+# Exercicio 1 - Lidando com um NameError (FÁCIL)
 """
                             print(nome) 
 Correção:                         
@@ -25,7 +13,7 @@ Porque o erro ocorreu:
 Acontece quando o python não consegue encontrar uma função, modulo ou nome de uma variável
 """
 
-# Exercicio 3 - Erro de tipagem(TypeError)
+# Exercicio 3 - Erro de tipagem(TypeError) (MÉDIO)
 """
                         def somar(a, b):
                             return a + b
@@ -36,12 +24,36 @@ Porque o erro ocorreu: O erro acontece pelo motivo de querer juntar uma str com 
 Correção:
 """
 try:
-    def somar(a, b):
+    def somar(a: int, b: int):
         return a + b
-    resultado = somar(10, "5")
+    resultado = somar(10, 5)
     print(resultado)
 except TypeError:
     print("Error: Não é possível a junção de str + int")
 
 
-# Exercício 4 - Corrigindo um Erro de Índice (IndexError)
+# Exercício 6 -  Erro ao Trabalhar com Dicionários (DIFICIL)
+"""
+                        dados = {
+                            "nome": "Isaac ",
+                            "idade": 25,
+                            "cidade": "São Paulo"
+}
+
+                        chave = input("Digite a chave que deseja acessar: ")
+
+                        print(f"O valor da chave '{chave}' é: {dados[chave]}")
+"""
+
+dados = {
+    "nome": "Isaac",
+    "idade": 25,
+    "cidade": "São Paulo"
+}
+chave = input("Digite a chave que deseja acessar: ")
+try:
+    valor = dados[chave]
+    print(f"O valor da chave '{chave}' é: {valor}")
+except KeyError:
+    valor = dados.get(chave, f"Chave '{chave}' não encontrada.")
+    print(valor)
